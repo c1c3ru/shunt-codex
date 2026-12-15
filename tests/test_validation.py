@@ -26,6 +26,18 @@ class Benchmark(unittest.TestCase):
             source,expected=v.fixture(Path(t),1); self.assertGreater(len(source.splitlines()),350); self.assertEqual(expected['currency'],'EUR')
     def test_grade(self):
         self.assertTrue(v.grade('{"x":1}',{'x':1})); self.assertFalse(v.grade('{"x":true}',{'x':1})); self.assertFalse(v.grade('maybe',{'x':1}))
+    def test_read_diagnostics(self):
+        self.assertEqual(v.read_diagnostics('```json', {'x':1})['json_object'], False)
+        self.assertEqual(v.read_diagnostics('{"x":true,"y":2}', {'x':1})['mismatched_fields'], ['x'])
+        self.assertEqual(v.read_diagnostics('{"x":1}', {'x':1})['mismatched_fields'], [])
+    def test_skill_diagnostics(self):
+        skill = Path('/home/test/.agents/skills/shunt-codex/scripts/shunt.py')
+        item = {'type':'command_execution','command':f'python3 {skill} read --root .','exit_code':1,'aggregated_output':'Operation not permitted'}
+        result = v.skill_diagnostics([item],skill)
+        self.assertTrue(result['attempted']); self.assertFalse(result['metrics_observed']); self.assertTrue(result['network_or_permission_error_hint'])
+        item.update(exit_code=0,aggregated_output='{"worker_input_tokens":10}')
+        self.assertTrue(v.skill_diagnostics([item],skill)['metrics_observed'])
+        self.assertFalse(v.skill_diagnostics([],skill)['attempted'])
     def test_draft(self):
         self.assertTrue(v.grade_draft('def test_helper():\n    assert helper_0(2) == 2')); self.assertFalse(v.grade_draft('def test_helper():\n    pass'))
     def rows(self):

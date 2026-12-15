@@ -23,3 +23,7 @@ Antes de v1.0, ampliar a diversidade de casos e incluir revisão humana de respo
 ## Evidência neste ambiente
 
 Preflight: Codex CLI ausente; Ollama CLI ausente; API local indisponível; modelo não confirmado. Smoke e benchmark real não executados. Testes unitários simulados não substituem esses critérios.
+
+## Diagnóstico de campo — issue #1
+
+Dois smoke tests reais em Ubuntu com gpt-6.1-sol e qwen2.5-coder:7b: leitura direta e evidência de execução falharam; estrutura do rascunho e resposta final passaram. A causa exata ainda não foi comprovada. O modo JSON explícito e contexto de 16384 tokens foram introduzidos para a leitura sintética; a janela maior pode aumentar o uso de memória. O relatório inclui campos divergentes e indícios de falha de permissão sem reproduzir saídas brutas. Se o sandbox bloquear o loopback, manter o bloqueio e validar a skill em uma sessão interativa com aprovação restrita. Reinstalar a skill atualizada antes do smoke. Não promover a release nem iniciar o benchmark completo até a aprovação.
