@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-15",
+  "source_commit": "fe73b603f1be5afe863284df73381d2203dade59",
+  "environment": {
+    "ollama_version": "0.40.21",
+    "codex_version": "0.177.4",
+    "python_version": "3.14.4",
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i3-10100T CPU @ 3.00GHz",
+    "logical_cpus": 8,
+    "system_ram_bytes": 15960649728,
+    "gpu_sensor": "nvidia-smi unavailable",
+    "resident_models": [
+      {
+        "model": "qwen2.5-coder:7b",
+        "size_bytes": 5069917388,
+        "size_vram_bytes": 0
+      },
+      {
+        "model": "qwen3:8b",
+        "size_bytes": 5945656606,
+        "size_vram_bytes": 0
+      }
+    ]
+  },
+  "preflight": {
+    "codex_cli": true,
+    "ollama_cli": true,
+    "ollama_api": true,
+    "local_model_present": true,
+    "required_scoped_human_approval": true
+  },
+  "interactive_smoke": {
+    "doctor_ready": true,
+    "initial_sandbox_attempt": {
+      "exit_code": 1,
+      "category": "permission_denied"
+    },
+    "read": {
+      "exit_code": 0,
+      "exact_facts": true,
+      "metrics": {
+        "model": "qwen2.5-coder:7b",
+        "input_bytes": 192,
+        "worker_input_tokens": 159,
+        "worker_output_tokens": 35,
+        "worker_cached_input_tokens": 3,
+        "total_seconds": 139.685069894,
+        "load_seconds": 0.007072045,
+        "prompt_eval_seconds": 101.427996,
+        "eval_seconds": 36.710906,
+        "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "num_ctx": 4096,
+        "num_predict": 128,
+        "think": null,
+        "cache_write_failed": false,
+        "cache_hit": false,
+        "elapsed_seconds": 139.906
+      }
+    },
+    "noninteractive_approval_supported": false,
+    "noninteractive_limitation": "Existing field log has a failed command with null exit; separate prior stderr records approval rejection. A completed agent turn does not prove command success."
+  },
+  "pilot": {
+    "status": "interrupted",
+    "completed_runs": [
+      {
+        "event": "run",
+        "model": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "task": "read",
+        "num_ctx": 4096,
+        "case": 0,
+        "iteration": 0,
+        "think": "false",
+        "cache": "disabled",
+        "warm_state": "uncontrolled",
+        "status": "completed",
+        "correct": true,
+        "metrics": {
+          "model": "qwen2.5-coder:7b",
+          "input_bytes": 7836,
+          "worker_input_tokens": 3157,
+          "worker_output_tokens": 35,
+          "worker_cached_input_tokens": 0,
+          "total_seconds": 212.23121558,
+          "load_seconds": 7.279314219,
+          "prompt_eval_seconds": 195.539739,
+          "eval_seconds": 9.383624,
+          "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "think": false,
+          "cache_write_failed": false,
+          "cache_hit": false,
+          "elapsed_seconds": 212.238
+        },
+        "diagnostics": {
+          "json_object": true,
+          "mismatched_fields": [],
+          "extra_fields": 0
+        },
+        "seconds": 212.253,
+        "resources": {
+          "interval_seconds": 1,
+          "elapsed_seconds": 212.25320302,
+          "samples": 214,
+          "idle": {
+            "cpu_percent": {
+              "available_samples": 2,
+              "mean": 17.489466292134832,
+              "peak": 18.125000000000004
+            },
+            "system_memory_bytes": {
+              "available_samples": 3,
+              "mean": 6898024448,
+              "peak": 6900166656
+            },
+            "process_rss_bytes": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            },
+            "gpu_utilization_percent": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            },
+            "gpu_memory_bytes": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            }
+          },
+          "active": {
+            "cpu_percent": {
+              "available_samples": 213,
+              "mean": 66.64233193032513,
+              "peak": 75.9493670886076
+            },
+            "system_memory_bytes": {
+              "available_samples": 214,
+              "mean": 11834968982.728971,
+              "peak": 12037083136
+            },
+            "process_rss_bytes": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            },
+            "gpu_utilization_percent": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            },
+            "gpu_memory_bytes": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            }
+          },
+          "scope": "Host CPU/RAM and aggregate GPU; optional single PID RSS. Other workloads contribute; no process attribution implied."
+        }
+      },
+      {
+        "event": "run",
+        "model": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "task": "draft",
+        "num_ctx": 4096,
+        "case": 0,
+        "iteration": 0,
+        "think": "false",
+        "cache": "disabled",
+        "warm_state": "uncontrolled",
+        "status": "completed",
+        "correct": true,
+        "metrics": {
+          "model": "qwen2.5-coder:7b",
+          "input_bytes": 7836,
+          "worker_input_tokens": 3142,
+          "worker_output_tokens": 23,
+          "worker_cached_input_tokens": 3,
+          "total_seconds": 205.581507263,
+          "load_seconds": 0.000756879,
+          "prompt_eval_seconds": 199.280077,
+          "eval_seconds": 6.220459,
+          "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "num_ctx": 4096,
+          "num_predict": 1024,
+          "think": false,
+          "cache_write_failed": false,
+          "cache_hit": false,
+          "elapsed_seconds": 205.588
+        },
+        "seconds": 205.597,
+        "resources": {
+          "interval_seconds": 1,
+          "elapsed_seconds": 205.59722447200147,
+          "samples": 207,
+          "idle": {
+            "cpu_percent": {
+              "available_samples": 2,
+              "mean": 21.23087756939282,
+              "peak": 26.94235588972431
+            },
+            "system_memory_bytes": {
+              "available_samples": 3,
+              "mean": 11927647573.333334,
+              "peak": 11927748608
+            },
+            "process_rss_bytes": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            },
+            "gpu_utilization_percent": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            },
+            "gpu_memory_bytes": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            }
+          },
+          "active": {
+            "cpu_percent": {
+              "available_samples": 206,
+              "mean": 69.78608453855188,
+              "peak": 85.33834586466166
+            },
+            "system_memory_bytes": {
+              "available_samples": 207,
+              "mean": 12166229659.826086,
+              "peak": 12471558144
+            },
+            "process_rss_bytes": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            },
+            "gpu_utilization_percent": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            },
+            "gpu_memory_bytes": {
+              "available_samples": 0,
+              "mean": null,
+              "peak": null
+            }
+          },
+          "scope": "Host CPU/RAM and aggregate GPU; optional single PID RSS. Other workloads contribute; no process attribution implied."
+        }
+      }
+    ],
+    "unfinished_run": {
+      "model": "qwen3:8b",
+      "task": "read",
+      "status": "interrupted",
+      "result_available": false
+    },
+    "reason": "Interleaved pilot stopped after two valid Qwen 2.5 calls to review prompt-evaluation overhead; no automatic retry.",
+    "repetitions_complete": false,
+    "grouped_followup": "prepared, not run; no model comparison or latency improvement certified"
+  },
+  "full_codex_benchmark": {
+    "status": "not_run",
+    "reason": "User explicitly declined the 18 Codex / 9 Ollama call benchmark in this session.",
+    "valid_pairs": 0,
+    "synthetic_gate_pass": false,
+    "codex_savings_pct": null
+  },
+  "validation": {
+    "unit_tests": 69,
+    "passed": 69,
+    "scope": "Mocked regression plus isolated installer/package checks. Real worker pilot and interactive read are recorded separately.",
+    "last_verified": "2026-12-18"
+  },
+  "limitations": [
+    "No complete nine-pair Codex benchmark; no savings or cost claim.",
+    "Only one completed read and draft, both Qwen 2.5; no statistical comparison.",
+    "Host CPU/RAM includes other workloads; process RSS not collected; GPU sensor unavailable, not zero.",
+    "Residency snapshot after pilot cannot establish residency throughout earlier calls.",
+    "No global settings changes, sandbox disabling, marketplace registration, release or v1 certification."
+  ]
+}

@@ -65,6 +65,13 @@ class Worker(unittest.TestCase):
         self.assertEqual(result['metrics']['worker_input_tokens'],42)
         self.assertFalse(req.call_args.args[1]['stream'])
     @patch.object(shunt,'request')
+    def test_json_output_context(self, req):
+        req.side_effect=[{'models':[{'name':'local:7b'}]},{'done':True,'message':{'content':'{"x":1}'}}]
+        shunt.delegate('read','local:7b','Return JSON',[{'path':'a.py','content':'x=1'}],3,10,128,json_output=True,num_ctx=16384)
+        payload=req.call_args.args[1]
+        self.assertEqual(payload['format'],'json'); self.assertEqual(payload['options']['num_ctx'],16384)
+        self.assertEqual(payload['options']['temperature'],0)
+    @patch.object(shunt,'request')
     def test_draft(self, req):
         req.side_effect=[{'models':[{'name':'local:7b'}]},{'done':True,'message':{'content':'def test_x(): pass'}}]
         self.assertIn('def test_x',self.call(mode='draft')['content'])
