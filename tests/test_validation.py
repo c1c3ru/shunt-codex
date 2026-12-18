@@ -35,13 +35,13 @@ class Benchmark(unittest.TestCase):
         item = {'type':'command_execution','command':f'python3 {skill} read --root .','exit_code':1,'aggregated_output':'Operation not permitted'}
         result = v.skill_diagnostics([item],skill)
         self.assertTrue(result['attempted']); self.assertFalse(result['metrics_observed']); self.assertTrue(result['network_or_permission_error_hint'])
-        item.update(exit_code=0,aggregated_output='{"worker_input_tokens":10}')
+        item.update(status='completed',exit_code=0,aggregated_output=json.dumps({'content':'ok','metrics':{'worker_input_tokens':10,'worker_output_tokens':2}}))
         self.assertTrue(v.skill_diagnostics([item],skill)['metrics_observed'])
         self.assertFalse(v.skill_diagnostics([],skill)['attempted'])
     def test_draft(self):
         self.assertTrue(v.grade_draft('def test_helper():\n    assert helper_0(2) == 2')); self.assertFalse(v.grade_draft('def test_helper():\n    pass'))
     def rows(self):
-        return [{'arm':a,'correct':True,'end_to_end_seconds':2,'codex':{'input_tokens':100 if a=='baseline' else 60,'cached_input_tokens':10,'output_tokens':10},'worker_input_tokens':0 if a=='baseline' else 200,'worker_output_tokens':0 if a=='baseline' else 10} for _ in range(9) for a in ('baseline','shunt')]
+        return [{'iteration':i//3,'case':i%3,'arm':a,'correct':True,'end_to_end_seconds':2,'codex':{'input_tokens':100 if a=='baseline' else 60,'cached_input_tokens':10,'output_tokens':10},'worker_input_tokens':0 if a=='baseline' else 200,'worker_output_tokens':0 if a=='baseline' else 10} for i in range(9) for a in ('baseline','shunt')]
     def test_gate(self):
         result=v.summarize(self.rows()); self.assertEqual(result['codex_input_reduction_pct'],40); self.assertTrue(result['synthetic_gate_pass'])
     def test_gate_quality(self):
